@@ -2,7 +2,7 @@ Password Strength Checker
 
 A beginner-level cybersecurity project that evaluates password strength against a set of basic security requirements and gives suggestions to improve it.
 
-Live website: https://password-strength-checker-7sz4awo66-lux-dev1.vercel.app
+Live website: (https://password-strength-checker-8kocmzd3j-lux-dev1.vercel.app/)
 
 The project has two versions: the original Python desktop application (Tkinter) and a browser-based website (HTML, CSS, JavaScript) that gives live feedback as you type.
 
