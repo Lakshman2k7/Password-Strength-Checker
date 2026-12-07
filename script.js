@@ -102,7 +102,7 @@ function updateStrength() {
         result.checks.forEach(([name, passed]) => {
             const item = document.createElement("li");
             item.className = passed ? "pass" : "fail";
-            item.textContent = `${passed ? "✓" : "✗"}  ${name}`;
+            item.textContent = (passed ? "✓" : "✗") + "  " + name;
             checklist.appendChild(item);
         });
     }
