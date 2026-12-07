@@ -1,14 +1,16 @@
-```javascript
-const passwordInput = document.getElementById("password");
-const toggleButton = document.getElementById("togglePassword");
-const strengthLabel = document.getElementById("strengthLabel");
-const progressBar = document.getElementById("progressBar");
-const checklist = document.getElementById("checklist");
-const suggestionMessage = document.getElementById("suggestionMessage");
-const suggestionsList = document.getElementById("suggestions");
+
+"use strict";
+
+var passwordInput = document.getElementById("password");
+var toggleButton = document.getElementById("togglePassword");
+var strengthLabel = document.getElementById("strengthLabel");
+var progressBar = document.getElementById("progressBar");
+var checklist = document.getElementById("checklist");
+var suggestionMessage = document.getElementById("suggestionMessage");
+var suggestionsList = document.getElementById("suggestions");
 
 function analyzePassword(password) {
-    const checks = [
+    var checks = [
         ["At least 12 characters", password.length >= 12],
         ["Uppercase letter (A-Z)", /[A-Z]/.test(password)],
         ["Lowercase letter (a-z)", /[a-z]/.test(password)],
@@ -16,13 +18,25 @@ function analyzePassword(password) {
         ["Special character (!@#$...)", /[^A-Za-z0-9]/.test(password)]
     ];
 
-    let score = checks.filter(([, passed]) => passed).length;
+    var score = 0;
+    var i;
 
-    const common = ["password", "123456", "qwerty", "admin", "letmein"];
+    for (i = 0; i < checks.length; i++) {
+        if (checks[i][1]) {
+            score++;
+        }
+    }
 
-    const containsCommon = common.some(word =>
-        password.toLowerCase().includes(word)
-    );
+    var common = ["password", "123456", "qwerty", "admin", "letmein"];
+    var lowerPassword = password.toLowerCase();
+    var containsCommon = false;
+
+    for (i = 0; i < common.length; i++) {
+        if (lowerPassword.indexOf(common[i]) !== -1) {
+            containsCommon = true;
+            break;
+        }
+    }
 
     if (containsCommon) {
         score = Math.min(score, 2);
@@ -32,43 +46,52 @@ function analyzePassword(password) {
         score = Math.min(score, 1);
     }
 
-    if (password && new Set(password).size === 1) {
-        score = 0;
+    if (password.length > 0) {
+        var uniqueCharacters = {};
+        for (i = 0; i < password.length; i++) {
+            uniqueCharacters[password.charAt(i)] = true;
+        }
+
+        if (Object.keys(uniqueCharacters).length === 1) {
+            score = 0;
+        }
     }
 
-    if (!password) {
-        return {
-            score: 0,
-            strength: "WAITING",
-            checks,
-            suggestions: []
-        };
+    var strength = "WAITING";
+
+    if (password.length > 0) {
+        if (score <= 2) {
+            strength = "WEAK";
+        } else if (score <= 4) {
+            strength = "MEDIUM";
+        } else {
+            strength = "STRONG";
+        }
     }
 
-    let strength;
+    var suggestions = [];
 
-    if (score <= 2) {
-        strength = "WEAK";
-    } else if (score <= 4) {
-        strength = "MEDIUM";
-    } else {
-        strength = "STRONG";
+    for (i = 0; i < checks.length; i++) {
+        if (!checks[i][1]) {
+            suggestions.push(checks[i][0]);
+        }
     }
-
-    const suggestions = checks
-        .filter(([, passed]) => !passed)
-        .map(([name]) => name);
 
     if (containsCommon) {
         suggestions.push("Avoid common password patterns");
     }
 
-    return { score, strength, checks, suggestions };
+    return {
+        score: score,
+        strength: strength,
+        checks: checks,
+        suggestions: suggestions
+    };
 }
 
 function updateStrength() {
-    const password = passwordInput.value;
-    const result = analyzePassword(password);
+    var password = passwordInput.value;
+    var result = analyzePassword(password);
 
     strengthLabel.textContent = result.strength;
     strengthLabel.className = "strength-label";
@@ -86,54 +109,66 @@ function updateStrength() {
     progressBar.style.width = (result.score * 20) + "%";
 
     if (result.strength === "WEAK") {
-        progressBar.style.background = "#d65b5b";
+        progressBar.style.backgroundColor = "#d65b5b";
     } else if (result.strength === "MEDIUM") {
-        progressBar.style.background = "#c18b36";
+        progressBar.style.backgroundColor = "#c18b36";
     } else {
-        progressBar.style.background = "#78a58c";
+        progressBar.style.backgroundColor = "#78a58c";
     }
 
-    checklist.innerHTML = "";
+    while (checklist.firstChild) {
+        checklist.removeChild(checklist.firstChild);
+    }
 
-    if (!password) {
-        checklist.innerHTML =
-            '<li class="pending">Enter a password to begin.</li>';
+    if (password.length === 0) {
+        var emptyItem = document.createElement("li");
+        emptyItem.className = "pending";
+        emptyItem.textContent = "Enter a password to begin.";
+        checklist.appendChild(emptyItem);
     } else {
-        result.checks.forEach(([name, passed]) => {
-            const item = document.createElement("li");
+        for (var i = 0; i < result.checks.length; i++) {
+            var item = document.createElement("li");
+            var passed = result.checks[i][1];
+
             item.className = passed ? "pass" : "fail";
-            item.textContent = (passed ? "✓" : "✗") + "  " + name;
+            item.textContent =
+                (passed ? "[PASS] " : "[FAIL] ") + result.checks[i][0];
+
             checklist.appendChild(item);
-        });
+        }
     }
 
-    suggestionsList.innerHTML = "";
+    while (suggestionsList.firstChild) {
+        suggestionsList.removeChild(suggestionsList.firstChild);
+    }
 
-    if (!password) {
+    if (password.length === 0) {
         suggestionMessage.textContent =
             "Start typing to analyse your password.";
     } else if (result.suggestions.length > 0) {
         suggestionMessage.textContent = "Improve your password by:";
 
-        result.suggestions.forEach(suggestion => {
-            const item = document.createElement("li");
-            item.textContent = `• ${suggestion}`;
-            suggestionsList.appendChild(item);
-        });
+        for (var j = 0; j < result.suggestions.length; j++) {
+            var suggestionItem = document.createElement("li");
+            suggestionItem.textContent = result.suggestions[j];
+            suggestionsList.appendChild(suggestionItem);
+        }
     } else {
         suggestionMessage.textContent =
             "Great! All password requirements are satisfied.";
     }
 }
 
-toggleButton.addEventListener("click", () => {
-    const isHidden = passwordInput.type === "password";
-
-    passwordInput.type = isHidden ? "text" : "password";
-    toggleButton.textContent = isHidden ? "Hide" : "Show";
+toggleButton.addEventListener("click", function () {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleButton.textContent = "Hide";
+    } else {
+        passwordInput.type = "password";
+        toggleButton.textContent = "Show";
+    }
 });
 
 passwordInput.addEventListener("input", updateStrength);
 
 updateStrength();
-```
