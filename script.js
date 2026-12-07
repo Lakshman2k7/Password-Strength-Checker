@@ -1,4 +1,3 @@
-
 "use strict";
 
 var passwordInput = document.getElementById("password");
@@ -92,6 +91,8 @@ function analyzePassword(password) {
 function updateStrength() {
     var password = passwordInput.value;
     var result = analyzePassword(password);
+    var k;
+    var j;
 
     strengthLabel.textContent = result.strength;
     strengthLabel.className = "strength-label";
@@ -126,13 +127,13 @@ function updateStrength() {
         emptyItem.textContent = "Enter a password to begin.";
         checklist.appendChild(emptyItem);
     } else {
-        for (var i = 0; i < result.checks.length; i++) {
+        for (k = 0; k < result.checks.length; k++) {
             var item = document.createElement("li");
-            var passed = result.checks[i][1];
+            var passed = result.checks[k][1];
 
             item.className = passed ? "pass" : "fail";
             item.textContent =
-                (passed ? "[PASS] " : "[FAIL] ") + result.checks[i][0];
+                (passed ? "[PASS] " : "[FAIL] ") + result.checks[k][0];
 
             checklist.appendChild(item);
         }
@@ -148,7 +149,7 @@ function updateStrength() {
     } else if (result.suggestions.length > 0) {
         suggestionMessage.textContent = "Improve your password by:";
 
-        for (var j = 0; j < result.suggestions.length; j++) {
+        for (j = 0; j < result.suggestions.length; j++) {
             var suggestionItem = document.createElement("li");
             suggestionItem.textContent = result.suggestions[j];
             suggestionsList.appendChild(suggestionItem);
