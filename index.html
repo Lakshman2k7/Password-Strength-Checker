@@ -1,91 +1,43 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Check your password strength with a simple, private password security checker.">
-    <title>Password Strength Checker</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header class="header">
-        <div class="brand">Password Security</div>
-        <span class="privacy-label">Private &amp; Local Analysis</span>
-    </header>
-
-    <main class="container">
-
-        <section class="intro">
-            <p class="eyebrow">PASSWORD SECURITY TOOL</p>
-            <h1>Password Strength Checker</h1>
-            <p class="subtitle">
-                Check your password strength and discover how to improve it.
-            </p>
-        </section>
-
-        <section class="checker-card">
-
-            <label for="password" class="field-label">
-                ENTER YOUR PASSWORD
-            </label>
-
-            <div class="password-wrapper">
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    autocomplete="new-password"
-                    spellcheck="false"
-                >
-                <button type="button" id="togglePassword" class="toggle-btn">
-                    Show
-                </button>
-            </div>
-
-            <div class="strength-section">
-                <div class="strength-heading">
-                    <span class="field-label">PASSWORD STRENGTH</span>
-                    <span id="strengthLabel" class="strength-label waiting">
-                        WAITING
-                    </span>
-                </div>
-
-                <div class="progress-track">
-                    <div id="progressBar" class="progress-bar"></div>
-                </div>
-            </div>
-
-            <section class="requirements">
-                <h2>Security Requirements</h2>
-                <ul id="checklist">
-                    <li class="pending">Enter a password to begin.</li>
-                </ul>
-            </section>
-
-            <section class="recommendations">
-                <h2>Security Recommendations</h2>
-                <p id="suggestionMessage">
-                    Start typing to analyse your password.
-                </p>
-                <ul id="suggestions"></ul>
-            </section>
-
-        </section>
-
-        <footer class="footer">
-            <p>LOCAL ANALYSIS ONLY · PASSWORDS ARE NOT STORED</p>
-            <p class="disclaimer">
-                Educational tool. Strength ratings are based on predefined rules
-                and do not guarantee password security.
-            </p>
-        </footer>
-
-    </main>
-
-    <script src="script.js"></script>
+  <main class="card">
+    <h1>Password Strength Checker</h1>
+    <p class="sub">Your password is analysed locally in your browser. Nothing is sent anywhere.</p>
+ 
+    <div class="input-row">
+      <input type="password" id="password" placeholder="Enter a password" autocomplete="off">
+      <button type="button" id="toggle">Show</button>
+    </div>
+ 
+    <div class="strength-row">
+      <span>Strength:</span>
+      <strong id="strength-text" class="waiting">WAITING</strong>
+    </div>
+    <div class="bar"><div id="bar-fill"></div></div>
+ 
+    <h2>Requirements</h2>
+    <ul id="requirements">
+      <li id="req-length">At least 12 characters</li>
+      <li id="req-upper">Contains an uppercase letter (A-Z)</li>
+      <li id="req-lower">Contains a lowercase letter (a-z)</li>
+      <li id="req-number">Contains a number (0-9)</li>
+      <li id="req-special">Contains a special character</li>
+    </ul>
+ 
+    <h2>Recommendations</h2>
+    <ul id="recommendations">
+      <li>Start typing to see recommendations.</li>
+    </ul>
+  </main>
+ 
+  <script src="script.js"></script>
 </body>
 </html>
-```
+ 
