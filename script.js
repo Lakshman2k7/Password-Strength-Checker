@@ -83,7 +83,7 @@ function updateStrength() {
         strengthLabel.classList.add("waiting");
     }
 
-    progressBar.style.width = `${result.score * 20}%`;
+    progressBar.style.width = (result.score * 20) + "%";
 
     if (result.strength === "WEAK") {
         progressBar.style.background = "#d65b5b";
